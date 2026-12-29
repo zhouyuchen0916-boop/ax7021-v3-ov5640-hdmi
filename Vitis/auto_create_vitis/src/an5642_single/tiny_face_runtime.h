@@ -12,6 +12,14 @@ typedef struct {
 	float score;
 } TinyFaceBox;
 
+typedef struct {
+    u32 preprocess_us;
+    u32 accelerator_us;
+    u32 decode_us;
+    int valid;
+} TinyFaceProfile;
+void tiny_face_get_last_profile(TinyFaceProfile *profile);
+
 /* Return the number of decoded faces, 0 when no face is above the threshold,
  * and a negative value on an accelerator/runtime error. Detections are sorted
  * by confidence and filtered with NMS before they are returned. */

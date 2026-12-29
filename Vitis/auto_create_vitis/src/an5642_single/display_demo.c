@@ -30,6 +30,10 @@
 #include "xtime_l.h"
 #include "tiny_face_runtime.h"
 #include "stereo_runtime.h"
+#ifndef AX7021_FAST_PATH
+#define AX7021_FAST_PATH 1
+#endif
+static u32 elapsed_us(XTime a, XTime b) { return (u32)(((u64)(b-a)*1000000ULL)/COUNTS_PER_SECOND); }
 /*
  * XPAR redefines
  */
@@ -368,7 +372,13 @@ static void compose_stereo_frame(u8 *destination, const u8 *camera1,
 			output_line[right_offset + 2U] = right_line[source_offset + 2U];
 		}
 	}
+#if AX7021_FAST_PATH
+	/* Top/bottom black bands are initialized and flushed once at startup. */
+	Xil_DCacheFlushRange((INTPTR)(destination + 180U * DEMO_STRIDE),
+		360U * DEMO_STRIDE);
+#else
 	Xil_DCacheFlushRange((INTPTR)destination, DEMO_MAX_FRAME);
+#endif
 }
 
 static void face_trackers_update(FaceTracker trackers[MAX_FACE_BOXES],
@@ -912,6 +922,10 @@ int main(void)
 	int detector_error_reported = 0;
 	FaceTracker face_trackers[MAX_FACE_BOXES];
 	memset(face_trackers, 0, sizeof(face_trackers));
+	XTime perf_window_start;
+	u32 perf_frames = 0U;
+	u64 perf_wait = 0U, perf_compose = 0U, perf_pre = 0U, perf_hls = 0U, perf_decode = 0U, perf_total = 0U;
+	XTime_GetTime(&perf_window_start);
 	while (1) {
 		TinyFaceBox detected_boxes[MAX_FACE_BOXES];
 		TinyFaceBox camera1_detected_boxes[MAX_FACE_BOXES];
@@ -921,6 +935,9 @@ int main(void)
 		u32 camera1_completed_frame;
 		int detector_status;
 		int camera1_detector_status;
+		XTime perf_start, perf_ready, perf_composed, perf_end;
+		TinyFaceProfile profile1, profile2;
+		XTime_GetTime(&perf_start);
 
 		if (wait_for_write_frame_advance(CAMERA2_WRITE_CHANNEL,
 			&writing_frame) != XST_SUCCESS) {
@@ -946,6 +963,7 @@ int main(void)
 				camera1_writing_frame, writing_frame, completed_frame,
 				display_frame);
 		}
+		XTime_GetTime(&perf_ready);
 		compose_stereo_frame(dispCtrl.framePtr[display_frame],
 			camera1Frames[camera1_completed_frame],
 			camera2Frames[completed_frame]);
@@ -954,11 +972,14 @@ int main(void)
 			break;
 		}
 		display_frame = (display_frame + 1U) % DISPLAY_NUM_FRAMES;
+		XTime_GetTime(&perf_composed);
 		detector_status = tiny_face_infer(camera2Frames[completed_frame],
 				1280U, 720U, DEMO_STRIDE, detected_boxes, MAX_FACE_BOXES);
+		tiny_face_get_last_profile(&profile2);
 		camera1_detector_status = tiny_face_infer(
 			camera1Frames[camera1_completed_frame], 1280U, 720U,
 			DEMO_STRIDE, camera1_detected_boxes, MAX_FACE_BOXES);
+		tiny_face_get_last_profile(&profile1);
 		++detector_iterations;
 		if (detector_status >= 0) {
 			u32 slot;
@@ -1006,6 +1027,24 @@ int main(void)
 			xil_printf("ERROR: camera1 tiny_face inference failed (%d)\r\n",
 				camera1_detector_status);
 			detector_error_reported = 1;
+		}
+		XTime_GetTime(&perf_end);
+		++perf_frames;
+		perf_wait += elapsed_us(perf_start, perf_ready);
+		perf_compose += elapsed_us(perf_ready, perf_composed);
+		perf_pre += profile1.preprocess_us + profile2.preprocess_us;
+		perf_hls += profile1.accelerator_us + profile2.accelerator_us;
+		perf_decode += profile1.decode_us + profile2.decode_us;
+		perf_total += elapsed_us(perf_start, perf_end);
+		if ((perf_end - perf_window_start) >= 2ULL * COUNTS_PER_SECOND) {
+			u32 fps_milli = (u32)(((u64)perf_frames * 1000ULL * COUNTS_PER_SECOND) / (perf_end-perf_window_start));
+			xil_printf("PERF mode=%s fps_milli=%d wait_us=%d compose_us=%d pre_us=%d infer_us=%d decode_us=%d total_us=%d frames=%d\r\n",
+				AX7021_FAST_PATH ? "optimized" : "baseline", fps_milli,
+				(u32)(perf_wait/perf_frames), (u32)(perf_compose/perf_frames),
+				(u32)(perf_pre/perf_frames), (u32)(perf_hls/perf_frames),
+				(u32)(perf_decode/perf_frames), (u32)(perf_total/perf_frames), perf_frames);
+			perf_frames = 0U; perf_wait = perf_compose = perf_pre = perf_hls = perf_decode = perf_total = 0U;
+			perf_window_start = perf_end;
 		}
 	}
 

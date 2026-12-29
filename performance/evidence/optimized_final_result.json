@@ -1,0 +1,161 @@
+{
+  "mode": "optimized_final",
+  "seconds": 45,
+  "download_exit": 0,
+  "perf_samples": [
+    {
+      "mode": "optimized",
+      "fps_milli": 7263,
+      "wait_us": 4919,
+      "compose_us": 16658,
+      "pre_us": 34166,
+      "infer_us": 81844,
+      "decode_us": 76,
+      "total_us": 137675,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7142,
+      "wait_us": 6836,
+      "compose_us": 16624,
+      "pre_us": 34165,
+      "infer_us": 81838,
+      "decode_us": 74,
+      "total_us": 139612,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7376,
+      "wait_us": 2468,
+      "compose_us": 16619,
+      "pre_us": 34173,
+      "infer_us": 81831,
+      "decode_us": 73,
+      "total_us": 135176,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7377,
+      "wait_us": 2468,
+      "compose_us": 16606,
+      "pre_us": 34162,
+      "infer_us": 81831,
+      "decode_us": 72,
+      "total_us": 135150,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7375,
+      "wait_us": 2401,
+      "compose_us": 16608,
+      "pre_us": 34171,
+      "infer_us": 81837,
+      "decode_us": 72,
+      "total_us": 135099,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7259,
+      "wait_us": 4602,
+      "compose_us": 16593,
+      "pre_us": 34175,
+      "infer_us": 81831,
+      "decode_us": 75,
+      "total_us": 137353,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7375,
+      "wait_us": 2501,
+      "compose_us": 16616,
+      "pre_us": 34173,
+      "infer_us": 81824,
+      "decode_us": 72,
+      "total_us": 135197,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7259,
+      "wait_us": 4669,
+      "compose_us": 16601,
+      "pre_us": 34173,
+      "infer_us": 81831,
+      "decode_us": 75,
+      "total_us": 137361,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7374,
+      "wait_us": 2401,
+      "compose_us": 16623,
+      "pre_us": 34168,
+      "infer_us": 81831,
+      "decode_us": 72,
+      "total_us": 135105,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7376,
+      "wait_us": 2468,
+      "compose_us": 16626,
+      "pre_us": 34170,
+      "infer_us": 81823,
+      "decode_us": 73,
+      "total_us": 135171,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7378,
+      "wait_us": 2401,
+      "compose_us": 16639,
+      "pre_us": 34167,
+      "infer_us": 81837,
+      "decode_us": 73,
+      "total_us": 135129,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7375,
+      "wait_us": 2468,
+      "compose_us": 16641,
+      "pre_us": 34172,
+      "infer_us": 81823,
+      "decode_us": 73,
+      "total_us": 135188,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7375,
+      "wait_us": 2368,
+      "compose_us": 16633,
+      "pre_us": 34170,
+      "infer_us": 81836,
+      "decode_us": 75,
+      "total_us": 135091,
+      "frames": 15
+    }
+  ],
+  "elf_sha256": "308615d242666c052ce140eec95bda2c394bb055bfc09b4db84a3160db95ca9a",
+  "measurement_dir": "measurement_optimized_final_20261210_183333",
+  "fps_mean": 7.331076923076923,
+  "mean_us": {
+    "wait_us": 3305.3846153846152,
+    "compose_us": 16622.076923076922,
+    "pre_us": 34169.61538461538,
+    "infer_us": 81832.07692307692,
+    "decode_us": 73.46153846153847,
+    "total_us": 136023.61538461538
+  }
+}

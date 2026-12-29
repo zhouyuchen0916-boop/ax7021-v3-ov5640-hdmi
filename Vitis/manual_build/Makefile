@@ -7,9 +7,10 @@ BUILD_DIR := build
 
 CC := arm-none-eabi-gcc
 SIZE := arm-none-eabi-size
+FAST_PATH ?= 1
 
 CFLAGS := -O2 -g -Wall -Wextra -ffunction-sections -fdata-sections \
-          -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard \
+          -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -DAX7021_FAST_PATH=$(FAST_PATH) \
           -I$(INCLUDE_DIR) -I$(SRC_ROOT) -I$(SRC_ROOT)/display_ctrl \
           -I$(SRC_ROOT)/dynclk -I$(SRC_ROOT)/i2c
 LDFLAGS := -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard \
@@ -37,10 +38,10 @@ $(APP).elf: $(OBJECTS) lscript.ld
 $(BUILD_DIR):
 	mkdir $(BUILD_DIR)
 
-$(BUILD_DIR)/display_demo.o: $(SRC_ROOT)/display_demo.c | $(BUILD_DIR)
+$(BUILD_DIR)/display_demo.o: $(SRC_ROOT)/display_demo.c $(SRC_ROOT)/tiny_face_runtime.h | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(BUILD_DIR)/tiny_face_runtime.o: $(SRC_ROOT)/tiny_face_runtime.c | $(BUILD_DIR)
+$(BUILD_DIR)/tiny_face_runtime.o: $(SRC_ROOT)/tiny_face_runtime.c $(SRC_ROOT)/tiny_face_runtime.h $(SRC_ROOT)/tiny_face_preprocess.h $(SRC_ROOT)/tiny_face_runtime_params.h | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(BUILD_DIR)/stereo_runtime.o: $(SRC_ROOT)/stereo_runtime.c | $(BUILD_DIR)

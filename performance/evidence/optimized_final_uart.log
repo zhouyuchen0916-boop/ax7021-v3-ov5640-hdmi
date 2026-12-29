@@ -1,0 +1,57 @@
+PERF mode=optimized fps_milli=7258 wait_us=4569 compose_us=16630 pre_us=34193 infer_us=81837 decode_us=75 total_us=137380 frames=15
+FACE1[f2]: (89,8)-(494,350) score=949/1000 distance=0.6m source=fallback
+PERF mode=optimized fps_milli=7373 wait_us=2435 compose_us=16624 pre_us=34187 infer_us=81837 decode_us=75 total_us=135222 frames=15
+PERF mode=optimized fps_milli=7380 wait_us=2001 compose_us=16626 pre_us=34181 infer_us=81823 decode_us=75 total_us=134719 frames=15
+AX7021 AN5642 dual-camera capture demo start
+DISPLAY buffers: 0x10E7F80 0x138AF80 0x162DF80
+CAMERA1 buffers: 0x8FEF80 0xBA1F80 0xE44F80
+CAMERA2 buffers: 0x115F80 0x3B8F80 0x65BF80
+PS I2C0 camera1/HDMI ready at 40 kHz
+PS I2C1 camera2 ready at 40 kHz
+BBOX overlay: 3 faces, calibrated stereo distance labels enabled
+OV5640 camera1 chip ID: 0x5640
+OV5640 camera1 configured for 1280x720 RGB output
+OV5640 camera2 chip ID: 0x5640
+OV5640 camera2 configured for 1280x720 RGB output
+CAMERA2 VDMA startup errors: 0x810 (clearing)
+CAMERA1 VDMA startup errors: 0x810 (clearing)
+VDMA errors after clear: camera1=0x0 camera2=0x0
+CAMERA1_FRAME_SYNC_READY: seen=0x7 current=f0 errors=0x0
+CAMERA2_FRAME_SYNC_READY: seen=0x7 current=f0 errors=0x0
+DUAL CAPTURE RUNNING: camera1 + camera2 -> independent DDR rings
+STEREO PREVIEW: camera1 left | camera2 right, 640x360 each, aspect ratio preserved
+FRAME_SYNC: cam1=f1 cam2=f2 inference=f1 display=f1
+FRAME_SYNC: cam1=f0 cam2=f1 inference=f0 display=f2
+FRAME_SYNC: cam1=f1 cam2=f2 inference=f1 display=f0
+FRAME_SYNC: cam1=f2 cam2=f0 inference=f2 display=f1
+FRAME_SYNC: cam1=f0 cam2=f1 inference=f0 display=f2
+FRAME_SYNC: cam1=f1 cam2=f2 inference=f1 display=f0
+FRAME_SYNC: cam1=f2 cam2=f0 inference=f2 display=f1
+FRAME_SYNC: cam1=f0 cam2=f1 inference=f0 display=f2
+FRAME_SYNC: cam1=f1 cam2=f2 inference=f1 display=f0
+FRAME_SYNC: cam1=f2 cam2=f0 inference=f2 display=f1
+FRAME_SYNC: cam1=f0 cam2=f1 inference=f0 display=f2
+FRAME_SYNC: cam1=f1 cam2=f2 inference=f1 display=f0
+PERF mode=optimized fps_milli=7263 wait_us=4919 compose_us=16658 pre_us=34166 infer_us=81844 decode_us=76 total_us=137675 frames=15
+FACE0[f1]: (551,74)-(881,341) score=962/1000 distance=0.8m source=fallback
+PERF mode=optimized fps_milli=7142 wait_us=6836 compose_us=16624 pre_us=34165 infer_us=81838 decode_us=74 total_us=139612 frames=15
+FACE[f0]: none
+PERF mode=optimized fps_milli=7376 wait_us=2468 compose_us=16619 pre_us=34173 infer_us=81831 decode_us=73 total_us=135176 frames=15
+FACE[f0]: none
+PERF mode=optimized fps_milli=7377 wait_us=2468 compose_us=16606 pre_us=34162 infer_us=81831 decode_us=72 total_us=135150 frames=15
+PERF mode=optimized fps_milli=7375 wait_us=2401 compose_us=16608 pre_us=34171 infer_us=81837 decode_us=72 total_us=135099 frames=15
+FACE0[f1]: (544,85)-(851,339) score=966/1000 distance=0.8m source=fallback
+PERF mode=optimized fps_milli=7259 wait_us=4602 compose_us=16593 pre_us=34175 infer_us=81831 decode_us=75 total_us=137353 frames=15
+FACE[f2]: none
+PERF mode=optimized fps_milli=7375 wait_us=2501 compose_us=16616 pre_us=34173 infer_us=81824 decode_us=72 total_us=135197 frames=15
+FACE[f0]: none
+PERF mode=optimized fps_milli=7259 wait_us=4669 compose_us=16601 pre_us=34173 infer_us=81831 decode_us=75 total_us=137361 frames=15
+PERF mode=optimized fps_milli=7374 wait_us=2401 compose_us=16623 pre_us=34168 infer_us=81831 decode_us=72 total_us=135105 frames=15
+FACE[f1]: none
+PERF mode=optimized fps_milli=7376 wait_us=2468 compose_us=16626 pre_us=34170 infer_us=81823 decode_us=73 total_us=135171 frames=15
+FACE[f1]: none
+PERF mode=optimized fps_milli=7378 wait_us=2401 compose_us=16639 pre_us=34167 infer_us=81837 decode_us=73 total_us=135129 frames=15
+FACE[f1]: none
+PERF mode=optimized fps_milli=7375 wait_us=2468 compose_us=16641 pre_us=34172 infer_us=81823 decode_us=73 total_us=135188 frames=15
+PERF mode=optimized fps_milli=7375 wait_us=2368 compose_us=16633 pre_us=34170 infer_us=81836 decode_us=75 total_us=135091 frames=15
+FACE[f2]: none

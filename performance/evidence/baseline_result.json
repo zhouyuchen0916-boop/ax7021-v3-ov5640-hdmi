@@ -1,0 +1,216 @@
+{
+  "mode": "baseline_reconnected",
+  "seconds": 55,
+  "download_exit": 0,
+  "perf_samples": [
+    {
+      "mode": "baseline",
+      "fps_milli": 5955,
+      "wait_us": 18570,
+      "compose_us": 18410,
+      "pre_us": 49004,
+      "infer_us": 81839,
+      "decode_us": 80,
+      "total_us": 167915,
+      "frames": 12
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 5999,
+      "wait_us": 16930,
+      "compose_us": 18379,
+      "pre_us": 49000,
+      "infer_us": 81822,
+      "decode_us": 80,
+      "total_us": 166223,
+      "frames": 13
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 5999,
+      "wait_us": 16930,
+      "compose_us": 18357,
+      "pre_us": 49002,
+      "infer_us": 81830,
+      "decode_us": 80,
+      "total_us": 166210,
+      "frames": 13
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 5999,
+      "wait_us": 16930,
+      "compose_us": 18368,
+      "pre_us": 49003,
+      "infer_us": 81823,
+      "decode_us": 80,
+      "total_us": 166215,
+      "frames": 13
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 5998,
+      "wait_us": 16924,
+      "compose_us": 18357,
+      "pre_us": 49003,
+      "infer_us": 81839,
+      "decode_us": 80,
+      "total_us": 166214,
+      "frames": 12
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 5999,
+      "wait_us": 16930,
+      "compose_us": 18369,
+      "pre_us": 49000,
+      "infer_us": 81823,
+      "decode_us": 80,
+      "total_us": 166213,
+      "frames": 13
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 6000,
+      "wait_us": 16930,
+      "compose_us": 18342,
+      "pre_us": 49001,
+      "infer_us": 81830,
+      "decode_us": 80,
+      "total_us": 166196,
+      "frames": 13
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 5999,
+      "wait_us": 16882,
+      "compose_us": 18367,
+      "pre_us": 49005,
+      "infer_us": 81831,
+      "decode_us": 80,
+      "total_us": 166177,
+      "frames": 12
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 5999,
+      "wait_us": 16930,
+      "compose_us": 18364,
+      "pre_us": 49003,
+      "infer_us": 81830,
+      "decode_us": 80,
+      "total_us": 166218,
+      "frames": 13
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 5998,
+      "wait_us": 16882,
+      "compose_us": 18384,
+      "pre_us": 49005,
+      "infer_us": 81839,
+      "decode_us": 80,
+      "total_us": 166201,
+      "frames": 12
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 5999,
+      "wait_us": 16882,
+      "compose_us": 18387,
+      "pre_us": 49005,
+      "infer_us": 81831,
+      "decode_us": 80,
+      "total_us": 166196,
+      "frames": 12
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 6000,
+      "wait_us": 16892,
+      "compose_us": 18396,
+      "pre_us": 49008,
+      "infer_us": 81823,
+      "decode_us": 80,
+      "total_us": 166210,
+      "frames": 13
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 6000,
+      "wait_us": 16892,
+      "compose_us": 18380,
+      "pre_us": 49012,
+      "infer_us": 81830,
+      "decode_us": 80,
+      "total_us": 166205,
+      "frames": 13
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 5999,
+      "wait_us": 16882,
+      "compose_us": 18389,
+      "pre_us": 49013,
+      "infer_us": 81823,
+      "decode_us": 80,
+      "total_us": 166197,
+      "frames": 12
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 6000,
+      "wait_us": 16892,
+      "compose_us": 18388,
+      "pre_us": 49005,
+      "infer_us": 81831,
+      "decode_us": 80,
+      "total_us": 166206,
+      "frames": 13
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 5999,
+      "wait_us": 16882,
+      "compose_us": 18374,
+      "pre_us": 49006,
+      "infer_us": 81831,
+      "decode_us": 80,
+      "total_us": 166185,
+      "frames": 12
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 5999,
+      "wait_us": 16882,
+      "compose_us": 18382,
+      "pre_us": 49008,
+      "infer_us": 81831,
+      "decode_us": 80,
+      "total_us": 166194,
+      "frames": 12
+    },
+    {
+      "mode": "baseline",
+      "fps_milli": 5999,
+      "wait_us": 16882,
+      "compose_us": 18371,
+      "pre_us": 49009,
+      "infer_us": 81831,
+      "decode_us": 80,
+      "total_us": 166184,
+      "frames": 12
+    }
+  ],
+  "elf_sha256": "44ee354876cfbc78c4d7494fb39e4a90e7b89e71a22b8192234da5d218109dd2",
+  "measurement_dir": "measurement_baseline_reconnected_20261210_182059",
+  "fps_mean": 5.996666666666666,
+  "mean_us": {
+    "wait_us": 16995.777777777777,
+    "compose_us": 18375.777777777777,
+    "pre_us": 49005.11111111111,
+    "infer_us": 81829.83333333333,
+    "decode_us": 80.0,
+    "total_us": 166297.72222222222
+  }
+}

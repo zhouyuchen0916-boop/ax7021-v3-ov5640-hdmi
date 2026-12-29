@@ -1,0 +1,217 @@
+{
+  "mode": "optimized_live",
+  "seconds": 55,
+  "download_exit": 0,
+  "perf_samples": [
+    {
+      "mode": "optimized",
+      "fps_milli": 7263,
+      "wait_us": 4919,
+      "compose_us": 16653,
+      "pre_us": 34187,
+      "infer_us": 81831,
+      "decode_us": 71,
+      "total_us": 137672,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7257,
+      "wait_us": 4669,
+      "compose_us": 16618,
+      "pre_us": 34184,
+      "infer_us": 81837,
+      "decode_us": 72,
+      "total_us": 137390,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7377,
+      "wait_us": 2435,
+      "compose_us": 16624,
+      "pre_us": 34193,
+      "infer_us": 81823,
+      "decode_us": 71,
+      "total_us": 135156,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7374,
+      "wait_us": 2468,
+      "compose_us": 16615,
+      "pre_us": 34189,
+      "infer_us": 81844,
+      "decode_us": 72,
+      "total_us": 135197,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7378,
+      "wait_us": 2335,
+      "compose_us": 16606,
+      "pre_us": 34186,
+      "infer_us": 81830,
+      "decode_us": 71,
+      "total_us": 135038,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7375,
+      "wait_us": 2468,
+      "compose_us": 16617,
+      "pre_us": 34190,
+      "infer_us": 81829,
+      "decode_us": 72,
+      "total_us": 135186,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7377,
+      "wait_us": 2435,
+      "compose_us": 16612,
+      "pre_us": 34189,
+      "infer_us": 81838,
+      "decode_us": 72,
+      "total_us": 135156,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7377,
+      "wait_us": 2435,
+      "compose_us": 16629,
+      "pre_us": 34189,
+      "infer_us": 81823,
+      "decode_us": 71,
+      "total_us": 135158,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7375,
+      "wait_us": 2368,
+      "compose_us": 16633,
+      "pre_us": 34189,
+      "infer_us": 81830,
+      "decode_us": 71,
+      "total_us": 135102,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7376,
+      "wait_us": 2435,
+      "compose_us": 16629,
+      "pre_us": 34186,
+      "infer_us": 81831,
+      "decode_us": 71,
+      "total_us": 135163,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7377,
+      "wait_us": 2435,
+      "compose_us": 16630,
+      "pre_us": 34181,
+      "infer_us": 81824,
+      "decode_us": 71,
+      "total_us": 135151,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7376,
+      "wait_us": 2435,
+      "compose_us": 16639,
+      "pre_us": 34186,
+      "infer_us": 81830,
+      "decode_us": 71,
+      "total_us": 135173,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7375,
+      "wait_us": 2368,
+      "compose_us": 16630,
+      "pre_us": 34192,
+      "infer_us": 81824,
+      "decode_us": 72,
+      "total_us": 135095,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7378,
+      "wait_us": 2401,
+      "compose_us": 16622,
+      "pre_us": 34195,
+      "infer_us": 81830,
+      "decode_us": 71,
+      "total_us": 135131,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7374,
+      "wait_us": 2468,
+      "compose_us": 16629,
+      "pre_us": 34193,
+      "infer_us": 81830,
+      "decode_us": 71,
+      "total_us": 135202,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7376,
+      "wait_us": 2435,
+      "compose_us": 16637,
+      "pre_us": 34191,
+      "infer_us": 81831,
+      "decode_us": 71,
+      "total_us": 135174,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7377,
+      "wait_us": 2335,
+      "compose_us": 16633,
+      "pre_us": 34185,
+      "infer_us": 81824,
+      "decode_us": 71,
+      "total_us": 135058,
+      "frames": 15
+    },
+    {
+      "mode": "optimized",
+      "fps_milli": 7143,
+      "wait_us": 6870,
+      "compose_us": 16618,
+      "pre_us": 34190,
+      "infer_us": 81837,
+      "decode_us": 71,
+      "total_us": 139596,
+      "frames": 15
+    }
+  ],
+  "elf_sha256": "c1fa2ae831c11597a9d017398f0ffba1406a00c9d0fd3f2a72f9665671b7a926",
+  "measurement_dir": "measurement_optimized_live_20261210_182202",
+  "fps_mean": 7.350277777777778,
+  "mean_us": {
+    "wait_us": 2928.5555555555557,
+    "compose_us": 16626.333333333332,
+    "pre_us": 34188.61111111111,
+    "infer_us": 81830.33333333333,
+    "decode_us": 71.27777777777777,
+    "total_us": 135655.44444444444
+  },
+  "analysis_note": "Excluded pre-reset baseline UART lines; raw uart.log retained unchanged."
+}

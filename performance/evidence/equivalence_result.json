@@ -1,0 +1,8 @@
+{
+  "mode": "equivalence",
+  "seconds": 50,
+  "download_exit": 0,
+  "perf_samples": [],
+  "elf_sha256": "5758efacfc2fce0e54c6e000bc4f1793d2252ceee77d535e5ae3fe80e47bc27a",
+  "measurement_dir": "measurement_equivalence_20261210_174300"
+}

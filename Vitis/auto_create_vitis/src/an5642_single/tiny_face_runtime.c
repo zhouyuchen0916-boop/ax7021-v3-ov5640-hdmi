@@ -8,6 +8,15 @@
 #include "xil_io.h"
 #include "xparameters.h"
 #include "sleep.h"
+#include "xtime_l.h"
+#include "tiny_face_preprocess.h"
+#ifndef AX7021_FAST_PATH
+#define AX7021_FAST_PATH 1
+#endif
+
+static TinyFaceProfile last_profile;
+void tiny_face_get_last_profile(TinyFaceProfile *profile) { if (profile) *profile = last_profile; }
+static u32 profile_us(XTime a, XTime b) { return (u32)(((u64)(b-a)*1000000ULL)/COUNTS_PER_SECOND); }
 
 #define TINY_FACE_INPUT_WIDTH 160U
 #define TINY_FACE_INPUT_HEIGHT 120U
@@ -139,6 +148,10 @@ int tiny_face_infer(const u8 *frame, u32 width, u32 height, u32 stride,
 #else
 	u32 y;
 	u32 x;
+	XTime profile_start, profile_prepared, profile_computed, profile_decoded;
+#if AX7021_FAST_PATH
+	float object_scores[TINY_FACE_GRID_WIDTH * TINY_FACE_GRID_HEIGHT];
+#endif
 	u32 selected_count = 0U;
 	int selected_indices[8];
 
@@ -149,6 +162,8 @@ int tiny_face_infer(const u8 *frame, u32 width, u32 height, u32 stride,
 		return -2;
 	}
 	clear_boxes(boxes, max_boxes);
+	memset(&last_profile, 0, sizeof(last_profile));
+	XTime_GetTime(&profile_start);
 	/* S2MM writes the frame from PL. Invalidate the CPU cache before taking
 	 * the sampled pixels, otherwise a previously displayed frame may be read. */
 	Xil_DCacheInvalidateRange((INTPTR)frame, (INTPTR)height * stride);
@@ -157,6 +172,12 @@ int tiny_face_infer(const u8 *frame, u32 width, u32 height, u32 stride,
 	 * cells are exactly 8x6 pixels.  This low-pass resize closely matches the
 	 * Pillow grayscale + bilinear downsampling used for model training and
 	 * avoids aliasing from the former one-pixel nearest-neighbour sampler. */
+#if AX7021_FAST_PATH
+	if (width == 1280U && height == 720U) {
+		tiny_face_preprocess_720p(frame, stride, tiny_face_input);
+	} else
+#endif
+	{
 	for (y = 0U; y < TINY_FACE_INPUT_HEIGHT; ++y) {
 		u32 src_y_begin = (y * height) / TINY_FACE_INPUT_HEIGHT;
 		u32 src_y_end = ((y + 1U) * height) / TINY_FACE_INPUT_HEIGHT;
@@ -181,6 +202,9 @@ int tiny_face_infer(const u8 *frame, u32 width, u32 height, u32 stride,
 		}
 	}
 
+	}
+
+	XTime_GetTime(&profile_prepared);
 	Xil_DCacheFlushRange((INTPTR)tiny_face_input, sizeof(tiny_face_input));
 	Xil_DCacheInvalidateRange((INTPTR)tiny_face_output, sizeof(tiny_face_output));
 	Xil_Out32(TINY_FACE_ACCEL_BASE + CTRL_INPUT_LO, (u32)(UINTPTR)tiny_face_input);
@@ -201,6 +225,12 @@ int tiny_face_infer(const u8 *frame, u32 width, u32 height, u32 stride,
 	}
 
 	Xil_DCacheInvalidateRange((INTPTR)tiny_face_output, sizeof(tiny_face_output));
+	XTime_GetTime(&profile_computed);
+#if AX7021_FAST_PATH
+	for (y=0U; y<TINY_FACE_GRID_WIDTH*TINY_FACE_GRID_HEIGHT; ++y) {
+		object_scores[y]=sigmoid((float)tiny_face_output[y]*TINY_FACE_HEAD_SCORE_SCALE);
+	}
+#endif
 	while (selected_count < max_boxes) {
 		float best_score = TINY_FACE_SCORE_THRESHOLD;
 		int best_index = -1;
@@ -209,8 +239,12 @@ int tiny_face_infer(const u8 *frame, u32 width, u32 height, u32 stride,
 		for (y = 0U; y < TINY_FACE_GRID_HEIGHT; ++y) {
 			for (x = 0U; x < TINY_FACE_GRID_WIDTH; ++x) {
 				u32 index = y * TINY_FACE_GRID_WIDTH + x;
+#if AX7021_FAST_PATH
+				float score = object_scores[index];
+#else
 				float score = sigmoid((float)tiny_face_output[index] *
 					TINY_FACE_HEAD_SCORE_SCALE);
+#endif
 				TinyFaceBox candidate;
 				u32 prior;
 				int suppressed = 0;
@@ -242,6 +276,11 @@ int tiny_face_infer(const u8 *frame, u32 width, u32 height, u32 stride,
 		selected_indices[selected_count] = best_index;
 		++selected_count;
 	}
+	XTime_GetTime(&profile_decoded);
+	last_profile.preprocess_us = profile_us(profile_start, profile_prepared);
+	last_profile.accelerator_us = profile_us(profile_prepared, profile_computed);
+	last_profile.decode_us = profile_us(profile_computed, profile_decoded);
+	last_profile.valid = 1;
 	return (int)selected_count;
 #endif
 }

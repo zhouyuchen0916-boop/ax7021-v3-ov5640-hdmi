@@ -1,0 +1,59 @@
+AX7021 AN5642 dual-camera capture demo start
+DISPLAY buffers: 0x10E7F80 0x138AF80 0x162DF80
+CAMERA1 buffers: 0x8FEF80 0xBA1F80 0xE44F80
+CAMERA2 buffers: 0x115F80 0x3B8F80 0x65BF80
+PS I2C0 camera1/HDMI ready at 40 kHz
+PS I2C1 camera2 ready at 40 kHz
+BBOX overlay: 3 faces, calibrated stereo distance labels enabled
+OV5640 camera1 chip ID: 0x5640
+OV5640 camera1 configured for 1280x720 RGB output
+OV5640 camera2 chip ID: 0x5640
+OV5640 camera2 configured for 1280x720 RGB output
+CAMERA2 VDMA startup errors: 0x810 (clearing)
+CAMERA1 VDMA startup errors: 0x810 (clearing)
+VDMA errors after clear: camera1=0x0 camera2=0x0
+CAMERA1_FRAME_SYNC_READY: seen=0x7 current=f0 errors=0x0
+CAMERA2_FRAME_SYNC_READY: seen=0x7 current=f0 errors=0x0
+DUAL CAPTURE RUNNING: camera1 + camera2 -> independent DDR rings
+STEREO PREVIEW: camera1 left | camera2 right, 640x360 each, aspect ratio preserved
+FRAME_SYNC: cam1=f1 cam2=f2 inference=f1 display=f1
+FRAME_SYNC: cam1=f0 cam2=f1 inference=f0 display=f2
+FRAME_SYNC: cam1=f2 cam2=f0 inference=f2 display=f0
+FRAME_SYNC: cam1=f1 cam2=f2 inference=f1 display=f1
+FRAME_SYNC: cam1=f0 cam2=f1 inference=f0 display=f2
+FRAME_SYNC: cam1=f2 cam2=f0 inference=f2 display=f0
+FRAME_SYNC: cam1=f1 cam2=f2 inference=f1 display=f1
+FRAME_SYNC: cam1=f0 cam2=f1 inference=f0 display=f2
+FRAME_SYNC: cam1=f2 cam2=f0 inference=f2 display=f0
+FRAME_SYNC: cam1=f1 cam2=f2 inference=f1 display=f1
+FRAME_SYNC: cam1=f0 cam2=f1 inference=f0 display=f2
+FRAME_SYNC: cam1=f2 cam2=f0 inference=f2 display=f0
+PERF mode=baseline fps_milli=5955 wait_us=18570 compose_us=18410 pre_us=49004 infer_us=81839 decode_us=80 total_us=167915 frames=12
+FACE[f0]: none
+PERF mode=baseline fps_milli=5999 wait_us=16930 compose_us=18379 pre_us=49000 infer_us=81822 decode_us=80 total_us=166223 frames=13
+PERF mode=baseline fps_milli=5999 wait_us=16930 compose_us=18357 pre_us=49002 infer_us=81830 decode_us=80 total_us=166210 frames=13
+FACE[f1]: none
+PERF mode=baseline fps_milli=5999 wait_us=16930 compose_us=18368 pre_us=49003 infer_us=81823 decode_us=80 total_us=166215 frames=13
+FACE[f2]: none
+PERF mode=baseline fps_milli=5998 wait_us=16924 compose_us=18357 pre_us=49003 infer_us=81839 decode_us=80 total_us=166214 frames=12
+PERF mode=baseline fps_milli=5999 wait_us=16930 compose_us=18369 pre_us=49000 infer_us=81823 decode_us=80 total_us=166213 frames=13
+FACE[f0]: none
+PERF mode=baseline fps_milli=6000 wait_us=16930 compose_us=18342 pre_us=49001 infer_us=81830 decode_us=80 total_us=166196 frames=13
+FACE[f1]: none
+PERF mode=baseline fps_milli=5999 wait_us=16882 compose_us=18367 pre_us=49005 infer_us=81831 decode_us=80 total_us=166177 frames=12
+PERF mode=baseline fps_milli=5999 wait_us=16930 compose_us=18364 pre_us=49003 infer_us=81830 decode_us=80 total_us=166218 frames=13
+FACE[f2]: none
+PERF mode=baseline fps_milli=5998 wait_us=16882 compose_us=18384 pre_us=49005 infer_us=81839 decode_us=80 total_us=166201 frames=12
+PERF mode=baseline fps_milli=5999 wait_us=16882 compose_us=18387 pre_us=49005 infer_us=81831 decode_us=80 total_us=166196 frames=12
+FACE[f0]: none
+PERF mode=baseline fps_milli=6000 wait_us=16892 compose_us=18396 pre_us=49008 infer_us=81823 decode_us=80 total_us=166210 frames=13
+FACE[f1]: none
+PERF mode=baseline fps_milli=6000 wait_us=16892 compose_us=18380 pre_us=49012 infer_us=81830 decode_us=80 total_us=166205 frames=13
+PERF mode=baseline fps_milli=5999 wait_us=16882 compose_us=18389 pre_us=49013 infer_us=81823 decode_us=80 total_us=166197 frames=12
+FACE[f2]: none
+PERF mode=baseline fps_milli=6000 wait_us=16892 compose_us=18388 pre_us=49005 infer_us=81831 decode_us=80 total_us=166206 frames=13
+FACE[f0]: none
+PERF mode=baseline fps_milli=5999 wait_us=16882 compose_us=18374 pre_us=49006 infer_us=81831 decode_us=80 total_us=166185 frames=12
+PERF mode=baseline fps_milli=5999 wait_us=16882 compose_us=18382 pre_us=49008 infer_us=81831 decode_us=80 total_us=166194 frames=12
+FACE[f1]: none
+PERF mode=baseline fps_milli=5999 wait_us=16882 compose_us=18371 pre_us=49009 infer_us=81831 decode_us=80 total_us=166184 frames=12
